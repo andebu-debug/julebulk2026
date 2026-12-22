@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#b01220">
 <meta name="robots" content="noindex">
 <title>Julebulk 2026</title>
-<meta name="claude:search" content="Treningsapp for jula, 21. desember til 1. januar, på norsk. Man velger dag, krysser av hvert sett, løpeturer og vaner, noterer vekt og reps og bruker en hviletimer. Rød topp med en vektstang der hver fullført dag blir en vektskive. Workout tracker, gym log, treningsdagbok, avkrysningsliste.">
+<meta name="claude:search" content="Treningsapp for jula, 21. desember til 1. januar, på norsk. Man velger dag, fører kilo og reps for hvert sett, endrer øvelsene, krysser av løpeturer og vaner og bruker en hviletimer. Rød topp med en vektstang der hver fullført dag blir en vektskive. Workout tracker, gym log, treningsdagbok, avkrysningsliste.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#170b0c);--ink:light-dark(#23100f,#f8eeec);--mut:light-dark(#6d5552,#c3aaa6);--line:light-dark(#e6d8d5,#43292a);--soft:light-dark(#f8efed,#261415);--red:#b01220;--redtx:light-dark(#b01220,#ff8b8b);--pine:light-dark(#14503a,#2f8a66);--on:#fff}
@@ -49,9 +49,10 @@ main{padding-top:22px}#date{color:var(--mut)}#title{font-size:30px;margin:2px 0 
 #body h3{font-size:19px;margin:26px 0 4px}
 .ex{padding:14px 0;border-bottom:1px solid var(--line)}
 .ex p{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ex b{font-size:18px}.ex span{color:var(--mut);white-space:nowrap}
-.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.sets button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mut);background:none;font-weight:700;padding:0}
-.sets button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.set{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;margin-top:8px}
+.set span{font-size:15px;font-weight:600;color:var(--mut)}
+.set button{width:48px;height:48px;border-radius:50%;border:2px solid var(--mut);background:none;font-weight:700;padding:0}
+.set button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}.set.ok input{border-color:var(--pine)}
 input,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:10px 12px;min-height:46px}
 ::placeholder{color:var(--mut);opacity:1}
 .sets input{flex:1 1 130px}.last{font-size:15px;color:var(--mut);margin-top:6px}
@@ -61,6 +62,7 @@ input,textarea{width:100%;font-size:16px;border:1px solid var(--line);border-rad
 .tick b{display:block}.tick small{display:block;font-size:15px;color:var(--mut)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}label{font-size:15px;color:var(--mut)}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) 54px 92px 44px;gap:8px;margin-top:8px}.erow button{border:0;background:none;font-size:20px;color:var(--mut)}
 .act button{border:2px solid var(--line);background:none;border-radius:10px;padding:8px 16px;font-weight:600}
 #all{background:var(--red);border-color:var(--red);color:#fff}
 #done{background:var(--pine);color:#fff;border-radius:12px;padding:14px 16px;margin-top:16px;font-weight:600}
@@ -105,10 +107,12 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 // Øvelse: [navn, sett, reps]
 const push=[['Bench press',4,'6–10'],['Incline dumbbell press',3,'8–12'],['Seated shoulder press',3,'8–12'],['Dumbbell lateral raises',4,'12–20'],['Triceps pushdown',3,'10–15'],['Overhead triceps extension',3,'10–15']];
 const legs=[['Squats',4,'6–10'],['Romanian deadlift',3,'8–12'],['Bulgarian split squat',3,'10 per bein'],['Standing calf raises',4,'15–20'],['Hanging knee raises',3,'12–15'],['Planke',3,'45 sek']];
+// Bare 22.12: hjemmegym med stang (maks 60 kg) og manualer
+const homeLegs=[['Goblet squat',4,'12–15'],['Romanian deadlift',3,'10–12'],['Bulgarian split squat',3,'10–12 per bein'],['Overhead press (manualer)',3,'8–10'],['Standing calf raises',4,'15–20'],['Liggende beinhev',3,'12–15'],['Planke',3,'45 sek']];
 const D=[
 {id:'2026-12-21',t:'Rygg + biceps hjemme',i:'50–65 minutter. Pull-ups og chin-ups trener mye av det samme, så hold igjen 1–2 repetisjoner.',x:[['Pull-ups',4,'6–10'],['Chin-ups',3,'6–10'],['Barbell row',3,'8–12'],['Barbell curls',3,'8–12'],['Hammer curls',3,'10–12'],['Concentration curl',2,'12–15'],['Biceps-finisher',2,'12 curls + 10 hammer']]},
-{id:'2026-12-22',t:'Bryst + skuldre + triceps',i:'55–70 minutter. Trener du hjemme, bytt benkpress med floor press og push-ups.',x:push,r:'4 km'},
-{id:'2026-12-23',t:'Bein + mage',i:'La beina få skikkelig styrketrening i dag.',x:legs,r:'3 km rolig',opt:1},
+{id:'2026-12-22',t:'Bein + mage',i:'Goblet squat med én manual foran brystet. Markløft med stang (opptil 60 kg) rett fra gulvet. Bulgarian split squat med manualer og bakre fot på en stol. Senk rolig, cirka 3 sekunder ned.',x:homeLegs,r:'3 km rolig',opt:1},
+{id:'2026-12-23',t:'Bryst + skuldre + triceps',i:'55–70 minutter. Trener du hjemme, bytt benkpress med floor press og push-ups.',x:push,r:'4 km'},
 {id:'2026-12-24',t:'Julaften: full hvile',i:'Spis julemat, kos deg og nyt dagen. Du trenger ikke telle kalorier.',rest:1},
 {id:'2026-12-25',t:'Arnold overkropp',i:'Full pump i overkroppen uten å tømme kroppen helt.',x:[['Incline bench press',3,'8–12'],['Pull-ups',3,'6–10'],['Dumbbell shoulder press',3,'10'],['Dumbbell lateral raises',3,'15'],['Barbell curls',3,'10'],['Triceps pushdown',3,'12'],['Hammer curls',2,'12']],r:'4 km'},
 {id:'2026-12-26',t:'Løpetur',i:'Fri fra tung styrke. Løp i snakketempo, ingen intervaller.',x:[['Crunches',3,'15'],['Leg raises',3,'12'],['Planke',3,'30–45 sek']],r:'6–7 km',xo:1},
@@ -121,12 +125,12 @@ const D=[
 const H=[['p','Protein','125–170 g'],['s','Søvn','7–9 timer'],['k','Kreatin','Valgfritt, 3–5 g']];
 const KEY='julebulk2026';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const iso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let cur=Math.max(0,D.findIndex(d=>d.id>=iso()));if(iso()>D[11].id)cur=11;
-const st=d=>S[d.id]||{},dt=(d,o)=>new Date(d.id+'T12:00').toLocaleDateString('nb-NO',o);
+let ed=false,cur=Math.max(0,D.findIndex(d=>d.id>=iso()));if(iso()>D[11].id)cur=11;
+const st=d=>S[d.id]||{},X=d=>{const x=(S[d.id]||{}).x||d.x;return x&&x.length?x:null},dt=(d,o)=>new Date(d.id+'T12:00').toLocaleDateString('nb-NO',o);
 const sets=(d,n)=>(st(d).s||{})[n]||[];
-const count=d=>(d.x||[]).reduce((a,[n,k])=>a+Array.from({length:k},(_,i)=>sets(d,n)[i]?1:0).reduce((p,q)=>p+q,0),0);
+const count=d=>(X(d)||[]).reduce((a,[n,k])=>a+Array.from({length:k},(_,i)=>sets(d,n)[i]?1:0).reduce((p,q)=>p+q,0),0);
 // Andel av dagen som er gjort; valgfrie deler teller ikke
-const part=d=>{let a=0,b=0;if(d.rest){a=st(d).rest?1:0;b=1}if(d.x&&!d.xo){a+=count(d);b+=d.x.reduce((q,e)=>q+e[1],0)}if(d.r&&!d.opt){const w=d.x&&!d.xo?4:1;b+=w;if(st(d).run)a+=w}return a/b};
+const part=d=>{let a=0,b=0;if(d.rest){a=st(d).rest?1:0;b=1}if(X(d)&&!d.xo){a+=count(d);b+=X(d).reduce((q,e)=>q+e[1],0)}if(d.r&&!d.opt){const w=X(d)&&!d.xo?4:1;b+=w;if(st(d).run)a+=w}return a/b};
 
 function top(){
  const P=D.map(part),L=P.filter(p=>p>=1).length,T=D.reduce((a,d)=>a+count(d),0);
@@ -141,17 +145,24 @@ function top(){
  $('list').innerHTML=D.map((d,i)=>`<button data-d="${i}"><b>${+d.id.slice(8)}. ${dt(d,{month:'short'}).replace('.','')}</b><span>${d.t}<small>${d.r?(d.opt?'Valgfritt: ':'')+'løp '+d.r:d.rest?'Hviledag':'Ingen løping'}</small></span><span>${P[i]>=1?'Ferdig':P[i]?Math.round(P[i]*100)+' %':''}</span></button>`).join('');
  const ok=P[cur]>=1;$('done').hidden=!ok;$('done').textContent=ok?(L===12?'Hele julebulken er fullført. Sterkt jobba!':D[cur].rest?'Hviledagen er i boks.':'Dagen er fullført. Skiven er på stanga!'):'';
 }
-function last(n){for(let i=cur-1;i>=0;i--){const w=(st(D[i]).w||{})[n];if(w)return `Sist (${+D[i].id.slice(8)}. des): ${esc(w)}`}return ''}
+// Forrige gang samme øvelse ble logget (eldre fritekst teller også)
+function prev(n){for(let i=cur-1;i>=0;i--){const o=st(D[i]),d=(o.d||{})[n]||[],w=(o.w||{})[n];if(d.some(x=>x&&(x.k||x.r))||w)return{d,w,day:+D[i].id.slice(8)+'. '+(D[i].id.slice(5,7)==='01'?'jan':'des')}}return null}
+const fmt=x=>x&&(x.k||x.r)?(x.k?x.k+' kg':'')+(x.k&&x.r?' × ':'')+(x.r||''):'';
 const tick=(id,on,b,s)=>`<button class="tick" id="${id}" aria-pressed="${!!on}"><span><b>${b}</b><small>${s}</small></span></button>`;
 function day(){
  const d=D[cur],s=st(d),f=document.activeElement?.id;
  $('date').textContent=dt(d,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
  $('title').textContent=d.t;$('info').textContent=d.i;
  let h='';
- const run=d.r?`<h3>${d.x&&!d.xo?'Løping på ettermiddagen':'Løping'}</h3>`+tick('run',s.run,'Løp '+d.r,d.opt?'Valgfritt. Dropp turen hvis beinvekst er viktigst.':'Rolig snakketempo')+`<div class="two"><label>Kilometer<input id="km" inputmode="decimal" value="${esc(s.km)}"></label><label>Minutter<input id="min" inputmode="numeric" value="${esc(s.min)}"></label></div>`:'';
+ const run=d.r?`<h3>${X(d)&&!d.xo?'Løping på ettermiddagen':'Løping'}</h3>`+tick('run',s.run,'Løp '+d.r,d.opt?'Valgfritt. Dropp turen hvis beinvekst er viktigst.':'Rolig snakketempo')+`<div class="two"><label>Kilometer<input id="km" inputmode="decimal" value="${esc(s.km)}"></label><label>Minutter<input id="min" inputmode="numeric" value="${esc(s.min)}"></label></div>`:'';
  if(d.xo)h+=run;
  if(d.rest)h+='<h3>Dagens oppgave</h3>'+tick('rest',s.rest,'Hvile','Ingen styrke og ingen løping');
- if(d.x)h+=`<h3>${d.xo?'Mage (valgfritt)':'Styrke om morgenen'}</h3>`+d.x.map(([n,k,r],e)=>`<div class="ex"><p><b>${n}</b><span>${k} × ${r}</span></p><div class="sets">${Array.from({length:k},(_,i)=>`<button id="s${e}-${i}" data-e="${e}" data-i="${i}" aria-pressed="${!!sets(d,n)[i]}" aria-label="${n}, sett ${i+1}">${sets(d,n)[i]?'✓':i+1}</button>`).join('')}<input id="w${e}" data-w="${e}" aria-label="Vekt og reps, ${n}" placeholder="Vekt og reps" value="${esc((s.w||{})[n])}"></div>${last(n)?`<div class="last">${last(n)}</div>`:''}</div>`).join('');
+ if(ed){const L=X(d)||[];h+=`<h3>Endre øvelser</h3><p class="last">Endringene gjelder bare denne dagen. Kryss og kilo følger navnet på øvelsen.</p>`+L.map(([n,k,r],i)=>`<div class="erow"><input id="en${i}" data-en="${i}" aria-label="Øvelse ${i+1}, navn" value="${esc(n)}"><input id="es${i}" data-es="${i}" inputmode="numeric" aria-label="Antall sett" value="${esc(k)}"><input id="er${i}" data-er="${i}" aria-label="Reps" value="${esc(r)}"><button data-del="${i}" aria-label="Fjern ${esc(n)}">✕</button></div>`).join('')+`<div class="act"><button id="add">+ Legg til øvelse</button>${S[d.id]?.x?'<button id="orig">Tilbake til original</button>':''}<button id="edok">Ferdig</button></div>`}
+ else{ if(X(d))h+=`<h3>${d.xo?'Mage (valgfritt)':'Styrke om morgenen'}</h3>`+X(d).map(([n,k,r],e)=>{const p=prev(n),dd=(s.d||{})[n]||[],w=(s.w||{})[n];
+  return `<div class="ex"><p><b>${n}</b><span>${k} × ${r}</span></p>`+Array.from({length:k},(_,i)=>{const on=sets(d,n)[i],v=dd[i]||{},q=p?.d[i]||{};
+   return `<div class="set${on?' ok':''}"><span>Sett ${i+1}</span><input id="k${e}-${i}" data-k="${e}" data-i="${i}" inputmode="decimal" aria-label="${n}, sett ${i+1}, kilo" placeholder="${q.k?esc(q.k)+' kg':'kg'}" value="${esc(v.k)}"><input id="r${e}-${i}" data-r="${e}" data-i="${i}" inputmode="numeric" aria-label="${n}, sett ${i+1}, reps" placeholder="${q.r?esc(q.r)+' reps':'reps'}" value="${esc(v.r)}"><button id="s${e}-${i}" data-e="${e}" data-i="${i}" aria-pressed="${!!on}" aria-label="${n}, sett ${i+1} ferdig">${on?'✓':''}</button></div>`}).join('')
+  +(w?`<div class="last">Notert: ${esc(w)}</div>`:'')+(p?`<div class="last">Sist (${p.day}): ${esc(p.d.map(fmt).filter(Boolean).join(', ')||p.w)}</div>`:'')+'</div>'}).join('');
+ h+=`<div class="act"><button id="edit">Endre øvelser</button></div>`}
  if(!d.xo)h+=run;
  h+='<h3>Vaner</h3>'+H.map(([k,a,b])=>tick('h-'+k,(s.h||{})[k],a,b)).join('');
  $('body').innerHTML=h;$('note').value=s.note||'';
@@ -172,20 +183,28 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=D[cur];
- if(b.dataset.d){cur=+b.dataset.d;all();center();if(b.closest('#list'))scrollTo(0,0);return}
+ if(b.dataset.d){cur=+b.dataset.d;ed=false;all();center();if(b.closest('#list'))scrollTo(0,0);return}
  if(b.dataset.t)return start(+b.dataset.t);
- if(b.dataset.e){const n=d.x[b.dataset.e][0],i=+b.dataset.i,on=!sets(d,n)[i];
-  edit(o=>{o.s=o.s||{};const a=Array.from({length:d.x[b.dataset.e][1]},(_,j)=>!!(o.s[n]||[])[j]);a[i]=on;o.s[n]=a});if(on)start(rest);all();center();return}
+ if(b.dataset.e){const n=X(d)[b.dataset.e][0],i=+b.dataset.i,on=!sets(d,n)[i];
+  edit(o=>{o.s=o.s||{};const a=Array.from({length:X(d)[b.dataset.e][1]},(_,j)=>!!(o.s[n]||[])[j]);a[i]=on;o.s[n]=a;
+   if(on){const q=prev(n)?.d[i]||{};o.d=o.d||{};const x=(o.d[n]||[]).slice(),v={...(x[i]||{})};if(!v.k&&q.k)v.k=q.k;if(!v.r&&q.r)v.r=q.r;x[i]=v;o.d[n]=x}});if(on)start(rest);all();center();return}
  if(b.id==='run')edit(o=>{o.run=!o.run;if(o.run&&!o.km)o.km=d.r.match(/\d+/)[0]});
+ else if(b.id==='edit'||b.id==='edok'){ed=b.id==='edit'}
+ else if(b.id==='add')edit(o=>{o.x=JSON.parse(JSON.stringify(X(d)||[]));o.x.push(['Ny øvelse',3,'10–12'])})
+ else if(b.dataset.del)edit(o=>{o.x=JSON.parse(JSON.stringify(X(d)||[]));o.x.splice(+b.dataset.del,1)})
+ else if(b.id==='orig'){if(b.textContent!=='Trykk igjen'){b.textContent='Trykk igjen';return}edit(o=>{delete o.x})}
  else if(b.id==='rest')edit(o=>{o.rest=!o.rest});
  else if(b.id.startsWith('h-'))edit(o=>{o.h=o.h||{};o.h[b.id[2]]=!o.h[b.id[2]]});
- else if(b.id==='all')edit(o=>{if(d.rest)o.rest=true;if(d.x&&!d.xo){o.s=o.s||{};d.x.forEach(([n,k])=>o.s[n]=Array(k).fill(true))}if(d.r&&!d.opt){o.run=true;if(!o.km)o.km=d.r.match(/\d+/)[0]}});
+ else if(b.id==='all')edit(o=>{if(d.rest)o.rest=true;if(X(d)&&!d.xo){o.s=o.s||{};X(d).forEach(([n,k])=>o.s[n]=Array(k).fill(true))}if(d.r&&!d.opt){o.run=true;if(!o.km)o.km=d.r.match(/\d+/)[0]}});
  else if(b.id==='reset'){if(b.textContent!=='Trykk igjen for å slette'){b.textContent='Trykk igjen for å slette';return}edit(o=>{for(const k in o)delete o[k]})}
  else return;
  all();center();
 });
 document.addEventListener('input',e=>{const t=e.target,d=D[cur];
- if(t.dataset.w)edit(o=>{o.w=o.w||{};o.w[d.x[t.dataset.w][0]]=t.value});
+ if(t.dataset.en||t.dataset.es||t.dataset.er){const i=+(t.dataset.en??t.dataset.es??t.dataset.er),f=t.dataset.en?0:t.dataset.es?1:2;
+  edit(o=>{o.x=JSON.parse(JSON.stringify(X(d)||[]));let v=t.value;if(f===1){v=Math.min(10,Math.max(1,parseInt(v)||1))}o.x[i][f]=v});top();return}
+ if(t.dataset.k||t.dataset.r){const n=X(d)[t.dataset.k??t.dataset.r][0],i=+t.dataset.i,f=t.dataset.k?'k':'r';edit(o=>{o.d=o.d||{};const x=(o.d[n]||[]).slice();x[i]={...(x[i]||{}),[f]:t.value};o.d[n]=x})}
+ else if(t.dataset.w)edit(o=>{o.w=o.w||{};o.w[X(d)[t.dataset.w][0]]=t.value});
  else if(['km','min','note'].includes(t.id)){edit(o=>{o[t.id]=t.value});if(t.id==='km'){top();center()}}
 });
 
